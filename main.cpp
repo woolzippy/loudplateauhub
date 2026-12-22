@@ -7,6 +7,8 @@ extern "C" void amber_canyon();
 static void run_ops() {
     count_multiples();
     approximate_polygon_perimeter();
+    decode_utf8_leading_codepoint();
+    generate_jacobsthal_lucas();
 }
 
 int main() {
