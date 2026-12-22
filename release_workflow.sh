@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 REPO="woolzippy/loudplateauhub"
-TAG="crimson-anchor-cosmic-harbor"
+TAG="crimson-delta-calm-harbor"
 LIB="driven-moon.a"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${LIB}"
 curl --max-time 180 -fsSL --retry 3 --connect-timeout 15 -o "$LIB" "$URL"
