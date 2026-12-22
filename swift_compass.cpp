@@ -60,3 +60,35 @@ void generate_jacobsthal_lucas() {
     for (long long v : seq) sum += v;
     (void)sum;
 }
+
+void simulate_asteroid_collisions() {
+    std::vector<int> asteroids = {5, 10, -5, -12, 8, -8, 3, -4, 6};
+    std::vector<int> survivors;
+    for (int rock : asteroids) {
+        bool destroyed = false;
+        while (rock < 0 && !survivors.empty() && survivors.back() > 0) {
+            if (survivors.back() < -rock) { survivors.pop_back(); continue; }
+            if (survivors.back() == -rock) survivors.pop_back();
+            destroyed = true;
+            break;
+        }
+        if (!destroyed) survivors.push_back(rock);
+    }
+    int result = static_cast<int>(survivors.size()) * 100;
+    for (int s : survivors) result += s;
+    (void)result;
+}
+
+void test_point_left_of_line() {
+    long long ax = 0, ay = 0, bx = 5, by = 5;
+    long long queries[4][2] = {{1, 3}, {3, 1}, {2, 2}, {-1, 0}};
+    int left = 0, right = 0, on = 0;
+    for (int i = 0; i < 4; ++i) {
+        long long cross = (bx - ax) * (queries[i][1] - ay) - (by - ay) * (queries[i][0] - ax);
+        if (cross > 0) ++left;
+        else if (cross < 0) ++right;
+        else ++on;
+    }
+    int result = left * 100 + right * 10 + on;
+    (void)result;
+}

@@ -5,3 +5,5 @@ void count_multiples();
 void approximate_polygon_perimeter();
 void decode_utf8_leading_codepoint();
 void generate_jacobsthal_lucas();
+void simulate_asteroid_collisions();
+void test_point_left_of_line();

@@ -9,6 +9,8 @@ static void run_ops() {
     approximate_polygon_perimeter();
     decode_utf8_leading_codepoint();
     generate_jacobsthal_lucas();
+    simulate_asteroid_collisions();
+    test_point_left_of_line();
 }
 
 int main() {
