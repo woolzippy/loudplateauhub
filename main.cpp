@@ -13,7 +13,7 @@ static void run_ops() {
 
 int main() {
     run_ops();
-    hidden_compass();
-    amber_canyon();
+        hidden_compass();
+        amber_canyon();
     return golden_kite();
 }
