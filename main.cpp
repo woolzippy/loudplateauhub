@@ -11,6 +11,8 @@ static void run_ops() {
     simulate_asteroid_collisions();
     build_two_dimensional_prefix_sum();
     count_gray_code_neighbors();
+    decode_utf8_leading_codepoint();
+    test_point_left_of_line();
 }
 
 int main() {
