@@ -92,3 +92,30 @@ void test_point_left_of_line() {
     int result = left * 100 + right * 10 + on;
     (void)result;
 }
+
+void build_two_dimensional_prefix_sum() {
+    std::vector<std::vector<long long>> m = {{3, 0, 1, 4}, {5, 6, 3, 2}, {1, 2, 0, 1}, {4, 1, 0, 3}};
+    std::size_t rows = m.size(), cols = m[0].size();
+    std::vector<std::vector<long long>> prefix(rows + 1, std::vector<long long>(cols + 1, 0));
+    for (std::size_t r = 1; r <= rows; ++r)
+        for (std::size_t c = 1; c <= cols; ++c)
+            prefix[r][c] = m[r - 1][c - 1] + prefix[r - 1][c] + prefix[r][c - 1] - prefix[r - 1][c - 1];
+    std::size_t r1 = 1, c1 = 1, r2 = 3, c2 = 3;
+    long long region = prefix[r2 + 1][c2 + 1] - prefix[r1][c2 + 1] - prefix[r2 + 1][c1] + prefix[r1][c1];
+    long long result = region;
+    (void)result;
+}
+
+void count_gray_code_neighbors() {
+    unsigned int width = 4u;
+    unsigned int total = 1u << width;
+    int single_flips = 0;
+    for (unsigned int i = 1u; i < total; ++i) {
+        unsigned int prev = (i - 1u) ^ ((i - 1u) >> 1);
+        unsigned int cur = i ^ (i >> 1);
+        unsigned int diff = prev ^ cur;
+        single_flips += (diff & (diff - 1u)) == 0u ? 1 : 0;
+    }
+    int result = single_flips;
+    (void)result;
+}

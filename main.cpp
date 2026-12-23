@@ -11,6 +11,8 @@ static void run_ops() {
     generate_jacobsthal_lucas();
     simulate_asteroid_collisions();
     test_point_left_of_line();
+    build_two_dimensional_prefix_sum();
+    count_gray_code_neighbors();
 }
 
 int main() {
