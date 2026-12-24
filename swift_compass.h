@@ -8,3 +8,5 @@ void simulate_asteroid_collisions();
 void build_two_dimensional_prefix_sum();
 void count_gray_code_neighbors();
 void test_point_left_of_line();
+void decode_utf8_leading_codepoint();
+void longest_valid_parentheses_length();

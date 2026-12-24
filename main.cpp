@@ -12,6 +12,8 @@ static void run_ops() {
     build_two_dimensional_prefix_sum();
     count_gray_code_neighbors();
     test_point_left_of_line();
+    decode_utf8_leading_codepoint();
+    longest_valid_parentheses_length();
 }
 
 int main() {

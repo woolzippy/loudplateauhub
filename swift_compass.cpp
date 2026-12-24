@@ -98,3 +98,41 @@ void test_point_left_of_line() {
     int result = left * 100 + right * 10 + on;
     (void)result;
 }
+
+void decode_utf8_leading_codepoint() {
+    std::vector<unsigned int> bytes = {0xE2u, 0x82u, 0xACu};
+    unsigned int lead = bytes[0];
+    unsigned int codepoint = 0u;
+    std::size_t length = 1;
+    if (lead < 0x80u) {
+        codepoint = lead;
+    } else if ((lead & 0xE0u) == 0xC0u) {
+        codepoint = lead & 0x1Fu; length = 2;
+    } else if ((lead & 0xF0u) == 0xE0u) {
+        codepoint = lead & 0x0Fu; length = 3;
+    } else {
+        codepoint = lead & 0x07u; length = 4;
+    }
+    for (std::size_t k = 1; k < length && k < bytes.size(); ++k) {
+        codepoint = (codepoint << 6) | (bytes[k] & 0x3Fu);
+    }
+    unsigned int result = codepoint;
+    (void)result;
+}
+
+void longest_valid_parentheses_length() {
+    std::string s = ")()())(()())";
+    std::vector<int> stack;
+    stack.push_back(-1);
+    int longest = 0;
+    for (int i = 0; i < static_cast<int>(s.size()); ++i) {
+        if (s[static_cast<std::size_t>(i)] == '(') {
+            stack.push_back(i);
+        } else {
+            stack.pop_back();
+            if (stack.empty()) stack.push_back(i);
+            else if (i - stack.back() > longest) longest = i - stack.back();
+        }
+    }
+    (void)longest;
+}
