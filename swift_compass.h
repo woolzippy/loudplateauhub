@@ -12,3 +12,5 @@ void decode_utf8_leading_codepoint();
 void longest_valid_parentheses_length();
 void count_bishop_attacked_squares();
 void build_pascal_triangle_row();
+void compute_frequency_distribution();
+void ceil_divide_positive();

@@ -166,3 +166,28 @@ void build_pascal_triangle_row() {
     long long result = largest;
     (void)result;
 }
+
+void compute_frequency_distribution() {
+    std::string text = "mississippi river";
+    std::vector<int> counts(26, 0);
+    for (char c : text) {
+        if (c >= 'a' && c <= 'z') ++counts[static_cast<std::size_t>(c - 'a')];
+    }
+    int distinct = 0;
+    char most_common = 'a';
+    for (int i = 0; i < 26; ++i) {
+        if (counts[static_cast<std::size_t>(i)] > 0) ++distinct;
+        if (counts[static_cast<std::size_t>(i)] > counts[static_cast<std::size_t>(most_common - 'a')]) most_common = static_cast<char>('a' + i);
+    }
+    (void)distinct;
+    (void)most_common;
+}
+
+void ceil_divide_positive() {
+    long long items = 1003, per_box = 25;
+    long long boxes = items / per_box + (items % per_box != 0 ? 1 : 0);
+    long long via_formula = (items + per_box - 1) / per_box;
+    bool agree = boxes == via_formula;
+    (void)boxes;
+    (void)agree;
+}

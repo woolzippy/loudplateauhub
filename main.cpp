@@ -16,6 +16,8 @@ static void run_ops() {
     longest_valid_parentheses_length();
     count_bishop_attacked_squares();
     build_pascal_triangle_row();
+    compute_frequency_distribution();
+    ceil_divide_positive();
 }
 
 int main() {
