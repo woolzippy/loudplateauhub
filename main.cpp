@@ -14,6 +14,8 @@ static void run_ops() {
     test_point_left_of_line();
     decode_utf8_leading_codepoint();
     longest_valid_parentheses_length();
+    count_bishop_attacked_squares();
+    build_pascal_triangle_row();
 }
 
 int main() {

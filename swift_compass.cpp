@@ -136,3 +136,33 @@ void longest_valid_parentheses_length() {
     }
     (void)longest;
 }
+
+void count_bishop_attacked_squares() {
+    const int size = 8;
+    int br = 2, bc = 5;
+    int diagonals = 0;
+    for (int sr = -1; sr <= 1; sr += 2)
+        for (int sc = -1; sc <= 1; sc += 2) {
+            int r = br + sr, c = bc + sc;
+            while (r >= 0 && c >= 0 && r < size && c < size) {
+                diagonals++;
+                r += sr;
+                c += sc;
+            }
+        }
+    int result = diagonals;
+    (void)result;
+}
+
+void build_pascal_triangle_row() {
+    const int row_index = 12;
+    std::vector<long long> row(1, 1);
+    for (int r = 1; r <= row_index; ++r) {
+        row.push_back(1);
+        for (std::size_t i = row.size() - 2; i > 0; --i) row[i] += row[i - 1];
+    }
+    long long largest = 0;
+    for (long long v : row) if (v > largest) largest = v;
+    long long result = largest;
+    (void)result;
+}

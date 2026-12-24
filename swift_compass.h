@@ -10,3 +10,5 @@ void count_gray_code_neighbors();
 void test_point_left_of_line();
 void decode_utf8_leading_codepoint();
 void longest_valid_parentheses_length();
+void count_bishop_attacked_squares();
+void build_pascal_triangle_row();
