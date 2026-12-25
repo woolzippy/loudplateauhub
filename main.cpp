@@ -20,6 +20,8 @@ static void run_ops() {
     ceil_divide_positive();
     sum_squares();
     iterate_newton_cube_root();
+    search_insert_position();
+    integer_sqrt();
 }
 
 int main() {

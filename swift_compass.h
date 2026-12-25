@@ -16,3 +16,5 @@ void compute_frequency_distribution();
 void ceil_divide_positive();
 void sum_squares();
 void iterate_newton_cube_root();
+void search_insert_position();
+void integer_sqrt();

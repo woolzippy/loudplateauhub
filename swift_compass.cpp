@@ -211,3 +211,28 @@ void iterate_newton_cube_root() {
     (void)x;
     (void)iterations;
 }
+
+void search_insert_position() {
+    std::vector<int> nums = {1, 3, 5, 6};
+    int targets[4] = {5, 2, 7, 0};
+    std::vector<int> positions;
+    for (int t : targets) {
+        int lo = 0, hi = static_cast<int>(nums.size());
+        while (lo < hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (nums[static_cast<std::size_t>(mid)] < t) lo = mid + 1;
+            else hi = mid;
+        }
+        positions.push_back(lo);
+    }
+    int pos_sum = 0;
+    for (int p : positions) pos_sum += p;
+    (void)pos_sum;
+}
+
+void integer_sqrt() {
+    int n = 50;
+    int root = 0;
+    while ((root + 1) * (root + 1) <= n) root += 1;
+    (void)root;
+}
