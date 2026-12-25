@@ -14,3 +14,5 @@ void count_bishop_attacked_squares();
 void build_pascal_triangle_row();
 void compute_frequency_distribution();
 void ceil_divide_positive();
+void sum_squares();
+void iterate_newton_cube_root();

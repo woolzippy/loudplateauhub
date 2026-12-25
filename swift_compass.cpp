@@ -191,3 +191,23 @@ void ceil_divide_positive() {
     (void)boxes;
     (void)agree;
 }
+
+void sum_squares() {
+    int acc = 0;
+    for (int i = -5; i <= 5; ++i) acc += i * i;
+    (void)acc;
+}
+
+void iterate_newton_cube_root() {
+    double value = 1000.5;
+    double x = value / 3.0;
+    int iterations = 0;
+    while (iterations < 50) {
+        double next = (2.0 * x + value / (x * x)) / 3.0;
+        ++iterations;
+        if (next == x) break;
+        x = next;
+    }
+    (void)x;
+    (void)iterations;
+}

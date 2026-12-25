@@ -18,6 +18,8 @@ static void run_ops() {
     build_pascal_triangle_row();
     compute_frequency_distribution();
     ceil_divide_positive();
+    sum_squares();
+    iterate_newton_cube_root();
 }
 
 int main() {
