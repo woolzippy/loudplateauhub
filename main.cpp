@@ -12,7 +12,6 @@ static void run_ops() {
     build_two_dimensional_prefix_sum();
     count_gray_code_neighbors();
     test_point_left_of_line();
-    decode_utf8_leading_codepoint();
     longest_valid_parentheses_length();
     count_bishop_attacked_squares();
     build_pascal_triangle_row();
@@ -21,7 +20,6 @@ static void run_ops() {
     sum_squares();
     iterate_newton_cube_root();
     search_insert_position();
-    integer_sqrt();
 }
 
 int main() {
