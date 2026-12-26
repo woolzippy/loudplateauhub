@@ -133,19 +133,6 @@ void count_bishop_attacked_squares() {
     (void)result;
 }
 
-void build_pascal_triangle_row() {
-    const int row_index = 12;
-    std::vector<long long> row(1, 1);
-    for (int r = 1; r <= row_index; ++r) {
-        row.push_back(1);
-        for (std::size_t i = row.size() - 2; i > 0; --i) row[i] += row[i - 1];
-    }
-    long long largest = 0;
-    for (long long v : row) if (v > largest) largest = v;
-    long long result = largest;
-    (void)result;
-}
-
 void compute_frequency_distribution() {
     std::string text = "mississippi river";
     std::vector<int> counts(26, 0);
@@ -175,20 +162,6 @@ void sum_squares() {
     int acc = 0;
     for (int i = -5; i <= 5; ++i) acc += i * i;
     (void)acc;
-}
-
-void iterate_newton_cube_root() {
-    double value = 1000.5;
-    double x = value / 3.0;
-    int iterations = 0;
-    while (iterations < 50) {
-        double next = (2.0 * x + value / (x * x)) / 3.0;
-        ++iterations;
-        if (next == x) break;
-        x = next;
-    }
-    (void)x;
-    (void)iterations;
 }
 
 void search_insert_position() {
