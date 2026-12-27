@@ -14,3 +14,5 @@ void compute_frequency_distribution();
 void ceil_divide_positive();
 void sum_squares();
 void search_insert_position();
+void decode_utf8_leading_codepoint();
+void build_pascal_triangle_row();
