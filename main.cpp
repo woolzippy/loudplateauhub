@@ -20,6 +20,8 @@ static void run_ops() {
     search_insert_position();
     decode_utf8_leading_codepoint();
     build_pascal_triangle_row();
+    iterate_newton_cube_root();
+    integer_sqrt();
 }
 
 int main() {

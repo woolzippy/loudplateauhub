@@ -215,3 +215,24 @@ void build_pascal_triangle_row() {
     long long result = largest;
     (void)result;
 }
+
+void iterate_newton_cube_root() {
+    double value = 1000.5;
+    double x = value / 3.0;
+    int iterations = 0;
+    while (iterations < 50) {
+        double next = (2.0 * x + value / (x * x)) / 3.0;
+        ++iterations;
+        if (next == x) break;
+        x = next;
+    }
+    (void)x;
+    (void)iterations;
+}
+
+void integer_sqrt() {
+    int n = 50;
+    int root = 0;
+    while ((root + 1) * (root + 1) <= n) root += 1;
+    (void)root;
+}

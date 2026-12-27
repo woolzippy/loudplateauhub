@@ -16,3 +16,5 @@ void sum_squares();
 void search_insert_position();
 void decode_utf8_leading_codepoint();
 void build_pascal_triangle_row();
+void iterate_newton_cube_root();
+void integer_sqrt();
