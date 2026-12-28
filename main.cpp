@@ -22,6 +22,8 @@ static void run_ops() {
     iterate_newton_cube_root();
     decode_utf8_leading_codepoint();
     integer_sqrt();
+    decode_gray_to_binary();
+    midpoint_value();
 }
 
 int main() {

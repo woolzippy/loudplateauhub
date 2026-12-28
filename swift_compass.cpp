@@ -236,3 +236,22 @@ void integer_sqrt() {
     while ((root + 1) * (root + 1) <= n) root += 1;
     (void)root;
 }
+
+void decode_gray_to_binary() {
+    unsigned int gray = 0x2Au;
+    unsigned int binary = gray;
+    for (unsigned int shift = 1u; shift < 32u; shift <<= 1) {
+        binary ^= binary >> shift;
+    }
+    unsigned int check = binary ^ (binary >> 1);
+    bool round_trip = check == gray;
+    unsigned int result = binary;
+    (void)round_trip;
+    (void)result;
+}
+
+void midpoint_value() {
+    int a = 14, b = 30;
+    int mid = (a + b) / 2;
+    (void)mid;
+}

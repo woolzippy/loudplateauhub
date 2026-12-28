@@ -18,3 +18,5 @@ void build_pascal_triangle_row();
 void iterate_newton_cube_root();
 void decode_utf8_leading_codepoint();
 void integer_sqrt();
+void decode_gray_to_binary();
+void midpoint_value();
