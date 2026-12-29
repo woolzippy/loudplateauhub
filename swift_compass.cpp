@@ -234,3 +234,46 @@ void midpoint_value() {
     int mid = (a + b) / 2;
     (void)mid;
 }
+
+void decode_utf8_leading_codepoint() {
+    std::vector<unsigned int> bytes = {0xE2u, 0x82u, 0xACu};
+    unsigned int lead = bytes[0];
+    unsigned int codepoint = 0u;
+    std::size_t length = 1;
+    if (lead < 0x80u) {
+        codepoint = lead;
+    } else if ((lead & 0xE0u) == 0xC0u) {
+        codepoint = lead & 0x1Fu; length = 2;
+    } else if ((lead & 0xF0u) == 0xE0u) {
+        codepoint = lead & 0x0Fu; length = 3;
+    } else {
+        codepoint = lead & 0x07u; length = 4;
+    }
+    for (std::size_t k = 1; k < length && k < bytes.size(); ++k) {
+        codepoint = (codepoint << 6) | (bytes[k] & 0x3Fu);
+    }
+    unsigned int result = codepoint;
+    (void)result;
+}
+
+void strand_sort_extract_runs() {
+    std::vector<int> input = {5, 1, 7, 3, 9, 2, 8, 4};
+    std::vector<int> output;
+    while (!input.empty()) {
+        std::vector<int> strand, rest;
+        strand.push_back(input[0]);
+        for (std::size_t i = 1; i < input.size(); ++i) {
+            if (input[i] >= strand.back()) strand.push_back(input[i]);
+            else rest.push_back(input[i]);
+        }
+        std::vector<int> merged;
+        std::size_t a = 0, b = 0;
+        while (a < output.size() || b < strand.size()) {
+            if (b >= strand.size() || (a < output.size() && output[a] <= strand[b])) merged.push_back(output[a++]);
+            else merged.push_back(strand[b++]);
+        }
+        output = merged;
+        input = rest;
+    }
+    (void)output.front();
+}

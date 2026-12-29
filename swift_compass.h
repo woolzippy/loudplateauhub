@@ -19,3 +19,5 @@ void iterate_newton_cube_root();
 void integer_sqrt();
 void decode_gray_to_binary();
 void midpoint_value();
+void decode_utf8_leading_codepoint();
+void strand_sort_extract_runs();

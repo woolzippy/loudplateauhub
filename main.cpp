@@ -23,6 +23,8 @@ static void run_ops() {
     integer_sqrt();
     decode_gray_to_binary();
     midpoint_value();
+    decode_utf8_leading_codepoint();
+    strand_sort_extract_runs();
 }
 
 int main() {
