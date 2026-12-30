@@ -20,10 +20,8 @@ static void run_ops() {
     search_insert_position();
     build_pascal_triangle_row();
     iterate_newton_cube_root();
-    integer_sqrt();
     decode_gray_to_binary();
     midpoint_value();
-    decode_utf8_leading_codepoint();
     strand_sort_extract_runs();
     max_points_on_one_line();
     find_maximal_prime_gap();
