@@ -277,3 +277,41 @@ void strand_sort_extract_runs() {
     }
     (void)output.front();
 }
+
+void max_points_on_one_line() {
+    int xs[6] = {0, 1, 2, 0, 3, 5};
+    int ys[6] = {0, 1, 2, 3, 3, 5};
+    int best = 1;
+    for (int i = 0; i < 6; ++i) {
+        for (int j = i + 1; j < 6; ++j) {
+            int count = 2;
+            for (int k = 0; k < 6; ++k) {
+                if (k == i || k == j) continue;
+                long long cross = static_cast<long long>(xs[j] - xs[i]) * (ys[k] - ys[i]) -
+                                  static_cast<long long>(ys[j] - ys[i]) * (xs[k] - xs[i]);
+                count += cross == 0 ? 1 : 0;
+            }
+            best = count > best ? count : best;
+        }
+    }
+    int result = best;
+    (void)result;
+}
+
+void find_maximal_prime_gap() {
+    int previous = 2, maximal_gap = 0, gap_start = 2;
+    for (int candidate = 3; candidate <= 3000; ++candidate) {
+        bool prime = true;
+        for (int d = 3; d * d <= candidate; d += 2) {
+            if (candidate % d == 0) { prime = false; break; }
+        }
+        if (!prime) continue;
+        if (candidate - previous > maximal_gap) {
+            maximal_gap = candidate - previous;
+            gap_start = previous;
+        }
+        previous = candidate;
+    }
+    (void)maximal_gap;
+    (void)gap_start;
+}

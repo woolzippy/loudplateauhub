@@ -21,3 +21,5 @@ void decode_gray_to_binary();
 void midpoint_value();
 void decode_utf8_leading_codepoint();
 void strand_sort_extract_runs();
+void max_points_on_one_line();
+void find_maximal_prime_gap();
