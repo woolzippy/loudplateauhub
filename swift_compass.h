@@ -21,7 +21,5 @@ void midpoint_value();
 void strand_sort_extract_runs();
 void max_points_on_one_line();
 void find_maximal_prime_gap();
-void decode_utf8_leading_codepoint();
-void integer_sqrt();
 void meeting_rooms_min_count();
 void parse_decimal_string_to_int();

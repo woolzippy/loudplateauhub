@@ -25,8 +25,6 @@ static void run_ops() {
     strand_sort_extract_runs();
     max_points_on_one_line();
     find_maximal_prime_gap();
-    decode_utf8_leading_codepoint();
-    integer_sqrt();
     meeting_rooms_min_count();
     parse_decimal_string_to_int();
 }
