@@ -315,3 +315,38 @@ void integer_sqrt() {
     while ((root + 1) * (root + 1) <= n) root += 1;
     (void)root;
 }
+
+void meeting_rooms_min_count() {
+    std::vector<int> starts = {0, 5, 15, 6, 9, 20};
+    std::vector<int> ends = {30, 10, 20, 8, 12, 25};
+    for (std::size_t i = 1; i < starts.size(); ++i)
+        for (std::size_t j = i; j > 0 && starts[j] < starts[j - 1]; --j) std::swap(starts[j], starts[j - 1]);
+    for (std::size_t i = 1; i < ends.size(); ++i)
+        for (std::size_t j = i; j > 0 && ends[j] < ends[j - 1]; --j) std::swap(ends[j], ends[j - 1]);
+    int rooms = 0, max_rooms = 0;
+    std::size_t s = 0, e = 0;
+    while (s < starts.size()) {
+        if (starts[s] < ends[e]) { ++rooms; ++s; if (rooms > max_rooms) max_rooms = rooms; }
+        else { --rooms; ++e; }
+    }
+    (void)max_rooms;
+}
+
+void parse_decimal_string_to_int() {
+    std::string text = "   -42017abc";
+    std::size_t i = 0;
+    while (i < text.size() && text[i] == ' ') ++i;
+    int sign = 1;
+    if (i < text.size() && (text[i] == '+' || text[i] == '-')) {
+        if (text[i] == '-') sign = -1;
+        ++i;
+    }
+    long long result = 0;
+    while (i < text.size() && text[i] >= '0' && text[i] <= '9') {
+        result = result * 10 + (text[i] - '0');
+        if (result > 2147483647LL) { result = 2147483647LL; break; }
+        ++i;
+    }
+    long long signed_result = sign * result;
+    (void)signed_result;
+}
