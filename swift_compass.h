@@ -23,5 +23,4 @@ void max_points_on_one_line();
 void find_maximal_prime_gap();
 void meeting_rooms_min_count();
 void parse_decimal_string_to_int();
-void decode_utf8_leading_codepoint();
 void integer_sqrt();

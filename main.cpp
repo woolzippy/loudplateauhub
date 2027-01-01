@@ -27,7 +27,6 @@ static void run_ops() {
     find_maximal_prime_gap();
     meeting_rooms_min_count();
     parse_decimal_string_to_int();
-    decode_utf8_leading_codepoint();
     integer_sqrt();
 }
 
